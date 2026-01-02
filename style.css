@@ -1,0 +1,350 @@
+:root {
+  --bg-color: #050505;
+  --main-color: #33ff00;
+  --dim-color: #1a5c00;
+  --vent-color: #00ffff;
+  --alert-color: #ff3333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--main-color);
+  font-family: "Courier New", Courier, monospace;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Trava rolagem geral */
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+    );
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* UI GERAL */
+#login-screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+.hacker-btn {
+  background: transparent;
+  border: 2px solid var(--main-color);
+  color: var(--main-color);
+  padding: 15px 30px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.hacker-btn:hover {
+  background: var(--main-color);
+  color: black;
+}
+
+#main-interface {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+}
+
+header {
+  border-bottom: 2px solid var(--main-color);
+  padding: 0 15px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #000;
+  z-index: 50;
+  flex-shrink: 0; /* Impede header de encolher */
+}
+#menu-toggle-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--main-color);
+  color: var(--main-color);
+  padding: 5px;
+}
+
+.content-body {
+  display: flex;
+  flex: 1;
+  height: calc(100% - 60px);
+  overflow: hidden;
+}
+
+aside {
+  width: 250px;
+  border-right: 1px solid var(--dim-color);
+  background: var(--bg-color);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+aside button {
+  background: black;
+  border: 1px solid var(--dim-color);
+  color: var(--dim-color);
+  padding: 15px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+aside button.active {
+  border-color: var(--main-color);
+  color: var(--main-color);
+  background: rgba(51, 255, 0, 0.1);
+}
+
+main {
+  flex: 1;
+  padding: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  display: none;
+  height: 100%;
+  width: 100%;
+}
+.page.active {
+  display: flex;
+  flex-direction: column;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.map-view-area {
+  flex: 1;
+  width: 100%;
+  border: 1px solid #333;
+  background: rgba(20, 20, 20, 0.5);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.layer-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.map-layer {
+  position: absolute;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* FILTROS DE COR */
+.base-layer {
+  filter: drop-shadow(0 0 2px var(--main-color)) sepia(100%) hue-rotate(50deg)
+    saturate(500%);
+}
+.vent-layer {
+  opacity: 0;
+  transition: opacity 0.5s;
+  filter: drop-shadow(0 0 2px var(--vent-color)) sepia(100%) hue-rotate(130deg)
+    saturate(500%);
+  z-index: 10;
+}
+.vent-layer.visible {
+  opacity: 1;
+}
+.sub-layer {
+  filter: drop-shadow(0 0 5px #bd00ff) sepia(100%) hue-rotate(240deg)
+    saturate(500%);
+}
+
+.vent-toggle-btn {
+  border: 1px solid var(--vent-color);
+  color: var(--vent-color);
+  background: black;
+  padding: 5px 15px;
+  cursor: pointer;
+}
+.vent-toggle-btn.active {
+  background: var(--vent-color);
+  color: black;
+}
+
+/* LOGS */
+.log-container {
+  padding: 20px;
+  font-size: 1.1rem;
+}
+.blink {
+  animation: blinker 1s linear infinite;
+}
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  #menu-toggle-btn {
+    display: block;
+  }
+  aside {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 80%;
+    transform: translateX(-100%);
+    transition: 0.3s;
+    background: black;
+    z-index: 60;
+    border-right: 2px solid var(--main-color);
+  }
+  aside.open {
+    transform: translateX(0);
+  }
+  #menu-overlay {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 55;
+  }
+  #menu-overlay.active {
+    display: block;
+  }
+}
+
+.glitch-active .base-layer,
+.glitch-active .sub-layer {
+  animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+.glitch-active .vent-layer.visible {
+  animation: glitch-anim 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+.glitch-active .layer-stack {
+  animation: shake-anim 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes glitch-anim {
+  0% {
+    transform: translate(0);
+    opacity: 1;
+    filter: drop-shadow(0 0 2px var(--main-color)) sepia(100%) hue-rotate(50deg)
+      saturate(500%);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+    opacity: 0.8;
+  }
+  40% {
+    transform: translate(-2px, -2px);
+    opacity: 0.2;
+    filter: drop-shadow(0 0 5px red) sepia(100%) hue-rotate(0deg)
+      saturate(1000%);
+  }
+  60% {
+    transform: translate(2px, 2px);
+    opacity: 0.8;
+  }
+  80% {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0);
+    opacity: 1;
+    filter: drop-shadow(0 0 2px var(--main-color)) sepia(100%) hue-rotate(50deg)
+      saturate(500%);
+  }
+}
+
+/* Animação de Tremor da Tela */
+@keyframes shake-anim {
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+.secret-layer {
+  opacity: 0;
+  z-index: 20;
+  filter: drop-shadow(0 0 5px red) sepia(100%) hue-rotate(0deg) saturate(2000%);
+  transition: opacity 0.1s;
+}
+
+.glitch-active .secret-layer {
+  opacity: 0.9;
+  animation: flash-secret 0.1s infinite;
+}
+
+@keyframes flash-secret {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}

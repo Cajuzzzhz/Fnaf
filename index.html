@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RWQFSFASXC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    
+    <audio id="sfx-tab" src="trocar_aba.mp3" preload="auto"></audio>
+
+    <div id="login-screen">
+        <h1>FAZBEAR ENT.</h1>
+        <p>SYSTEM ACCESS V.8.7</p>
+        <button class="hacker-btn" onclick="enterSystem()">[ ACESSAR ]</button>
+    </div>
+
+    <div id="main-interface">
+        <header>
+            <button id="menu-toggle-btn" onclick="toggleMenu()">☰ MENU</button>
+            <div class="brand">TABLET_OS // <span id="user-status">GHOST</span></div>
+            <div class="battery">BATTERY: 93%</div>
+        </header>
+
+        <div class="content-body">
+            <div id="menu-overlay" onclick="toggleMenu()"></div>
+
+            <aside id="sidebar">
+                <div class="nav-header">// NAVEGAÇÃO</div>
+                <button onclick="showPage('page-floor1', this); toggleMenu()" class="active">>> PLANTA TÉRREO</button>
+                <button onclick="showPage('page-basement', this); toggleMenu()">>> PLANTA SUBSOLO</button>
+                <button onclick="showPage('page-logs', this); toggleMenu()">>> ARQUIVOS LOG</button>
+            </aside>
+
+            <main>
+                <div id="page-floor1" class="page active">
+                    <div class="page-header">
+                        <h2>SETOR A: RESTAURANTE</h2>
+                        <button class="vent-toggle-btn" onclick="toggleVents(this)">
+                            DUTOS: <span class="status">OFF</span>
+                        </button>
+                    </div>
+
+                    <div class="map-view-area">
+                        <div class="layer-stack">
+                            <img src="mapa_base.png" class="map-layer base-layer" alt="Mapa Térreo">
+                            <img src="mapa_vents.png" class="map-layer vent-layer" id="vent-overlay" alt="Dutos">
+                            <img src="sala_secreta.png" class="map-layer secret-layer" alt="Sala Secreta">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-basement" class="page">
+                    <div class="page-header">
+                        <h2 style="color: #bd00ff;">SETOR B: SUBSOLO</h2>
+                    </div>
+                    
+                    <div class="map-view-area">
+                        <div class="layer-stack">
+                            <img src="mapa_subsolo.png" class="map-layer sub-layer" alt="Mapa Subsolo">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-logs" class="page">
+                    <h2>REGISTROS DO SISTEMA</h2>
+                    <div class="log-container">
+                        <p>> [1993] Sistema de segurança desativado.</p>
+                        <p>> [1995] ERRO: Movimento detectado na Sala Segura.</p>
+                        <p>> [2023] Conexão externa estabelecida...</p>
+                        <p class="blink" style="color:var(--alert-color); margin-top:20px;">> AVISO: Invasão detectada <br> Sistema de segurança ativado <br> Portas trancadas</p>
+                        <p margin-top:20px;">> STATUS GERADOR: OK</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
